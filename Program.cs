@@ -11,8 +11,7 @@ namespace Modular_desing
         {
             Console.OutputEncoding = Encoding.UTF8;
 
-            string input = "";
-            int convertedInput;
+            int input;
             bool exit = false;
 
             while (!exit)
@@ -21,11 +20,10 @@ namespace Modular_desing
                 {
                     PrintManager.PrintMenu();
 
-                    input = Console.ReadLine();
-                    convertedInput = int.Parse(input);
+                    input = ErrorManager.ReadInt(PrintManager.Space);
                     Console.WriteLine("");
 
-                    switch (convertedInput)
+                    switch (input)
                     {
                         case 0: exit = true; break;
                         case 1: ActivityOne.ActivityOneOne(); break;

@@ -17,7 +17,7 @@ namespace Modular_design_opt.Helpers
         public const string NotValidMsg = "\nNot a valid option, please try again.";
         public const string ErrorMessage = "Error, Enter a valid number";
         public const string ErrorRange = "Error, out of range, the input must be a positive integer.";
-        
+        public const string ErrorIncongruentMsg = "Error, the maximum number can not be lower than the minimum, it must be higher.";
 
         public static void PrintError(string error)
         {

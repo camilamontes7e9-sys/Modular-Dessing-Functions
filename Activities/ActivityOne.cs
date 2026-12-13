@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using System.Xml;
 
 namespace Modular_design_opt.Activities
 {
@@ -64,6 +65,11 @@ namespace Modular_design_opt.Activities
 
                 input = ErrorManager.ReadInt(InputMsg);
 
+                if (input < 0)
+                {
+                    ErrorManager.PrintError(ErrorManager.ErrorRange);
+                }
+
                 switch (input)
                 {
                     case 1: Console.WriteLine(NewGameMsg); Console.ReadKey(); break;
@@ -72,6 +78,7 @@ namespace Modular_design_opt.Activities
                 }
             }
         }
+
 
 
         //1.2
@@ -177,12 +184,82 @@ namespace Modular_design_opt.Activities
             }
         }
 
+
+
+
         //1.3
 
 
         //Get random number in range of the two numbers given
         static int RandomNumber(int min, int max) { return rnd.Next(min, max+1); }
 
+        public static void ActivityOneThree()
+        {
+            const string MinInputMsg = "Enter the minumum number for the random:";
+            const string MaxInputMsg = "Enter the maximum number for the random:";
+
+            int min, max, randomNum;
+            bool isValid = false;
+
+            while (!isValid)
+            {
+                min = ErrorManager.ReadInt(MinInputMsg);
+                max = ErrorManager.ReadInt(MaxInputMsg);
+
+                if (min < 0 || max < 0 )
+                {
+                    ErrorManager.PrintError(ErrorManager.ErrorRange);
+                }
+                else if(max < min)
+                {
+                    ErrorManager.PrintError(ErrorManager.ErrorIncongruentMsg);
+                }
+
+                randomNum = RandomNumber(min, max);
+                Console.ReadKey();
+                isValid = true;
+            }
+        }
+
+
+        //1.4
+
+
+        void CompareStrings(string first, string second)
+        {
+            const string EqualMsg = "They are equal";
+            string first_, second_;
+            bool areEqual;
+            first = first.ToLower();
+            second = second.ToLower();
+
+            areEqual = Equals(first, second);
+
+            if (areEqual)
+            {
+                Console.WriteLine(EqualMsg);
+            }
+            else
+            {
+                first_ = string.Compare(first, second) <= 0 ? first : second;
+                second_ = first_ == first ? second : first;
+
+                Console.WriteLine();
+            }
+        }
+
+        public static void ActivityOneFour()
+        {
+
+        }
+
+
+        //1.5
+        public static void ActivityOneFive()
+        {
+
+        }
+        
 
     }
 }

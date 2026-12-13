@@ -34,7 +34,7 @@ namespace Modular_design_opt.Activities
         }
         static void ShowHeader() // Calls ShowLine(), shows "WELCOME TO THE DUNGEON" and calls ShowLine() again
         {
-            const string DungeonMsg = "WELCOME TO THE DUNGEON";
+            const string DungeonMsg = "\nWELCOME TO THE DUNGEON";
 
             ShowLine();
             Console.WriteLine(DungeonMsg);
@@ -42,7 +42,7 @@ namespace Modular_design_opt.Activities
         }
         static void ShowMenu() // Shows: 1. New game 2. Credits 0. Exit 
         {
-            const string OptOne = "1. New game";
+            const string OptOne = "\n1. New game";
             const string OptTwo = "2. Credits";
 
             Console.WriteLine($"{OptOne}\n{OptTwo}\n{ExitOpt}");
@@ -74,7 +74,7 @@ namespace Modular_design_opt.Activities
                 {
                     case 1: Console.WriteLine(NewGameMsg); Console.ReadKey(); break;
                     case 2: Console.WriteLine(CreditsMsg); Console.ReadKey(); break;
-                    case 0: Console.WriteLine(ExitMsg); Console.ReadKey(); exit = true; break;
+                    case 0: Console.WriteLine(ExitMsg); exit = true; break;
                 }
             }
         }
@@ -171,8 +171,7 @@ namespace Modular_design_opt.Activities
                         break;
 
                     case 0: 
-                        Console.WriteLine(ExitOpt); 
-                        Console.ReadKey(); 
+                        Console.WriteLine(ExitOpt);  
                         exit = true; 
                         break;
 
@@ -197,6 +196,7 @@ namespace Modular_design_opt.Activities
         {
             const string MinInputMsg = "Enter the minumum number for the random:";
             const string MaxInputMsg = "Enter the maximum number for the random:";
+            const string RandomMsg = "The random number is: {0}";
 
             int min, max, randomNum;
             bool isValid = false;
@@ -216,7 +216,7 @@ namespace Modular_design_opt.Activities
                 }
 
                 randomNum = RandomNumber(min, max);
-                Console.ReadKey();
+                Console.WriteLine(RandomMsg, randomNum);
                 isValid = true;
             }
         }
@@ -224,16 +224,14 @@ namespace Modular_design_opt.Activities
 
         //1.4
 
-
-        void CompareStrings(string first, string second)
+        //Compares two given strings without caring for the capital letters and prints them sorted 
+        static void CompareStrings(string first, string second)
         {
             const string EqualMsg = "They are equal";
             string first_, second_;
             bool areEqual;
-            first = first.ToLower();
-            second = second.ToLower();
 
-            areEqual = Equals(first, second);
+            areEqual = string.Equals(first, second, StringComparison.OrdinalIgnoreCase);
 
             if (areEqual)
             {
@@ -241,25 +239,129 @@ namespace Modular_design_opt.Activities
             }
             else
             {
-                first_ = string.Compare(first, second) <= 0 ? first : second;
+                first_ = string.Compare(first, second, StringComparison.OrdinalIgnoreCase) <= 0 ? first : second;
                 second_ = first_ == first ? second : first;
 
-                Console.WriteLine();
+                Console.WriteLine(first_);
+                Console.WriteLine(second_);
             }
         }
 
+
+        //Activity method
         public static void ActivityOneFour()
         {
+            const string FirstMsg = "Enter the first word to compare it with the next one:";
+            const string SecondMsg = "Enter the second word to see the result:";
 
+            try
+            {
+                Console.WriteLine(FirstMsg);
+                string first = Console.ReadLine() ?? throw new ArgumentNullException(nameof(first), ErrorManager.ArgumentNullErrorMsg);
+
+                Console.WriteLine(SecondMsg);
+                string second = Console.ReadLine() ?? throw new ArgumentNullException(nameof(second), ErrorManager.ArgumentNullErrorMsg);
+
+                CompareStrings(first, second);
+            }
+            catch (ArgumentNullException ex)
+            {
+                ErrorManager.PrintError(ex.Message);
+            }
+            catch (IOException)
+            {
+                ErrorManager.PrintError(ErrorManager.IOErrorMsg);
+            }
+            catch (Exception)
+            {
+                ErrorManager.PrintError(ErrorManager.UnknownError);
+            }
+
+            Console.ReadKey();
         }
 
 
         //1.5
+
+        // square 
+        static double Area(double side) {return side * side;}
+
+        // rectangle
+        static double Area(double width, double height) {return width * height;}
+
+        // circle (isCircle is always true)
+        static double Area(double radius, bool isCircle ) {return Math.PI * radius * radius;}
+
+        // Overload with the Heron formula
+        static double Area(double side1, double side2, double side3)
+        {
+            double s = (side1 + side2 + side3) / 2.0;
+            return Math.Sqrt(s * (s - side1) * (s - side2) * (s - side3));
+        }
+
+        //Activity method 
         public static void ActivityOneFive()
         {
+            const string MenuMsg = "1. Square\n2. Rectangle\n3. Circle\n4. Triangle\n0. Exit";
+            const string InputMsg = "Choose shape: ";
+            const string SideMsg = "Side: ";
+            const string WidthMsg = "Width: ";
+            const string HeightMsg = "Height: ";
+            const string RadiusMsg = "Radius: ";
+            const string SideOneMsg = "Side 1: ";
+            const string SideTwoMsg = "Side 2: ";
+            const string SideThreeMsg = "Side 3: ";
+            const string ResultMsg = "Area: {0}";
+            const string ExitMsg = "Exiting...";
 
+            bool isValid = false;
+
+            while (!isValid)
+            {
+                Console.WriteLine(MenuMsg);
+                int option = ErrorManager.ReadInt(InputMsg);
+                double area = 0;
+
+                switch (option)
+                {
+                    case 1:
+                        double side = ErrorManager.ReadDouble(SideMsg);
+                        area = Area(side);
+                        Console.WriteLine(ResultMsg, area);
+                        break;
+
+                    case 2:
+                        double width = ErrorManager.ReadDouble(WidthMsg);
+                        double height = ErrorManager.ReadDouble(HeightMsg);
+                        area = Area(width, height);
+                        Console.WriteLine(ResultMsg, area);
+                        break;
+
+                    case 3:
+                        double radius = ErrorManager.ReadDouble(RadiusMsg);
+                        area = Area(radius, true);
+                        Console.WriteLine(ResultMsg, area);
+                        break;
+
+                    case 4:
+                        double side1 = ErrorManager.ReadDouble(SideOneMsg);
+                        double side2 = ErrorManager.ReadDouble(SideTwoMsg);
+                        double side3 = ErrorManager.ReadDouble(SideThreeMsg);
+                        area = Area(side1, side2, side3);
+                        Console.WriteLine(ResultMsg, area);
+                        break;
+
+                    case 0:
+                        Console.WriteLine(ExitMsg);
+                        isValid = true;
+                        break;
+
+                    default:
+                        ErrorManager.PrintError(ErrorManager.ErrorRange);
+                        break;
+                }
+            }
         }
-        
 
     }
 }

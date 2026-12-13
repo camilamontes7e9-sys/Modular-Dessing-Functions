@@ -33,7 +33,7 @@ namespace Modular_desing
                         case 5: ActivityOne.ActivityOneFive(); break;
                         case 6: ActivityTwo.ActivityTwoOne(); break;
                         case 7: ActivityTwo.ActivityTwoTwo(); break;
-                        case 8: ActivityTwo.ExerciseTwoThree(); break;
+                        case 8: ActivityTwo.ActivityTwoThree(); break;
                         case 9: ActivityTwo.ActivityTwoFour(); break;
                        
                         default:
@@ -79,5 +79,4 @@ namespace Modular_desing
         }
 
     }
-}
 }

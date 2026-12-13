@@ -6,8 +6,11 @@ namespace Modular_design_opt.Helpers
 {
     public class PrintManager
     {
+        //Aux Text 
         public const string Space = "----------------------------";
         public const string Menu = "\n------------MENU------------";
+
+        //Prints a menu for the activities 
         public static void PrintMenu()
         {
 
@@ -15,7 +18,7 @@ namespace Modular_design_opt.Helpers
             const string MenuMsg = "Exercise {0} (Avtivity One): ";
             const string MenuMsgTwo = "Exercise {0} (Avtivity Two): ";
             const string ExitMsg = "Enter 0 to exit: ";
-            const int AuxNum = 6, AuxNumTwo = 10;
+            const int AuxNum = 6, AuxNumTwo = 5;
 
             int InputNumber = 0;
 

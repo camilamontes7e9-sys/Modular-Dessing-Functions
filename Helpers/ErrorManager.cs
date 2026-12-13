@@ -19,6 +19,7 @@ namespace Modular_design_opt.Helpers
         public const string ErrorRange = "Error, out of range, the input must be a positive integer.";
         public const string ErrorIncongruentMsg = "Error, the maximum number can not be lower than the minimum, it must be higher.";
 
+        //Prints an error message in red
         public static void PrintError(string error)
         {
             Console.BackgroundColor = ConsoleColor.DarkRed;
@@ -26,6 +27,19 @@ namespace Modular_design_opt.Helpers
             Console.ResetColor();
         }
 
+        //Checks if a number is negative to return it 0 or not, returns the value
+        public static float NonNegative(float value) => value < 0 ? 0f : value;
+
+        //Thows an ArgumentOutOfRangeException if its negative
+        public static void ThrowIfNegativeValue(float value, string paramName)
+        {
+            if (value < 0)
+            {
+                throw new ArgumentOutOfRangeException(paramName, value, ErrorManager.ErrorRange);
+            }
+        }
+
+        //Reads an integer and controls a correct lecture of it, returns it if it passes
         public static int ReadInt(string message)
         {
             int value;
@@ -46,6 +60,7 @@ namespace Modular_design_opt.Helpers
             return value;
         }
 
+        //Reads an double and controls a correct lecture of it, returns it if it passes
         public static double ReadDouble(string message)
         {
 
@@ -66,6 +81,7 @@ namespace Modular_design_opt.Helpers
             return value;
         }
 
+        //Reads an float and controls a correct lecture of it, returns it if it passes
         public static float ReadFloat(string message)
         {
             float value;
